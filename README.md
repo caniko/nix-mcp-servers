@@ -1,6 +1,6 @@
 # nix-mcp-servers
 
-Standalone Nix packages for three MCP servers. The flake targets `x86_64-linux`
+Standalone Nix packages for four MCP servers. The flake targets `x86_64-linux`
 and `aarch64-linux`; it does not configure MCP clients or desktop launchers.
 
 | Package | Contents |
@@ -12,6 +12,7 @@ and `aarch64-linux`; it does not configure MCP clients or desktop launchers.
 | `freecad-mcp` | FreeCAD MCP stdio server. Install and enable the matching addon in FreeCAD. |
 | `freecad-mcp-addon` | Matching addon under `share/freecad/Mod/FreeCADMCP/`. |
 | `hetzner-mcp-dns` | Hetzner Cloud DNS stdio server. The package exposes only the DNS entry point. |
+| `purelymail-mcp-server` | Purelymail email service stdio server. |
 
 Build a package with `nix build .#blender-mcp-extension` from this checkout, or
 run a server over stdio with `nix run .#freecad-mcp`. Use `overlays.default` to
@@ -28,7 +29,7 @@ add the same packages to an existing Nixpkgs import.
 
 `nix flake check --max-jobs 2 --cores 4` runs formatting, the Blender Python
 suite and extension/registry smoke checks, the FreeCAD import and addon checks,
-and the Hetzner DNS stdio handshake and tool-list check without credentials.
+and the Hetzner DNS and Purelymail stdio handshake and tool-list checks without credentials.
 The copied Blender startup and launcher fixtures require the Canix launchers;
 they are not standalone checks.
 
