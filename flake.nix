@@ -12,7 +12,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     harbor = {
-      url = "git+https://github.com/caniko/harbor.git?ref=feat/harbor-monorepo-components&rev=e39fec7d8882fb2b87943ebcc3376767cdcb5f8a&submodules=1";
+      url = "git+https://github.com/caniko/harbor.git?ref=feat/harbor-monorepo-components&rev=ac8f2ad8a1862f23eb8cc094fd04df2fededf05e&submodules=1";
       flake = false;
     };
   };
