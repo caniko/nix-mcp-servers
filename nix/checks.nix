@@ -1,6 +1,6 @@
 {pkgs}: {
-  # Building these runs the Python suites/import checks and the DNS stdio smoke test.
-  inherit (pkgs) blender-mcp freecad-mcp hetzner-mcp-dns;
+  # Building these runs the Python suites/import checks and the stdio smoke tests.
+  inherit (pkgs) blender-mcp freecad-mcp hetzner-mcp-dns purelymail-mcp-server;
 
   blender-mcp-artifacts = let
     extension = "${pkgs.blender-mcp-extension}/share/blender-mcp-extension";

@@ -1,5 +1,5 @@
 {
-  description = "Standalone Nix packages for Blender, FreeCAD, and Hetzner DNS MCP servers";
+  description = "Standalone Nix packages for Blender, FreeCAD, Hetzner DNS, and Purelymail MCP servers";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -33,7 +33,10 @@
       in
         import ./pkgs/blender-mcp {inherit pkgs;}
         // import ./pkgs/freecad-mcp {inherit pkgs;}
-        // {hetzner-mcp-dns = import ./pkgs/hetzner-mcp {inherit pkgs;};};
+        // {
+          hetzner-mcp-dns = import ./pkgs/hetzner-mcp {inherit pkgs;};
+          purelymail-mcp-server = import ./pkgs/purelymail-mcp-server {inherit pkgs;};
+        };
 
       perSystem = {system, ...}: let
         inherit (nixpkgs) lib;
@@ -54,6 +57,7 @@
             freecad-mcp
             freecad-mcp-addon
             hetzner-mcp-dns
+            purelymail-mcp-server
             ;
         };
 
